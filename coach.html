@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportClub | Coach</title>
+  <style>
+    :root { --primary:#2e1a47;--secondary:#1f7a4d;--bg:#f5f6f9;--text:#1b1b2d;--muted:#5f5f6e;--radius:22px;--shadow:0 24px 60px rgba(46,26,71,.12);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,sans-serif; }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:var(--bg);color:var(--text)}
+    header{background:white;border-bottom:1px solid rgba(46,26,71,.08)}
+    .navbar{max-width:1180px;margin:0 auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .logo{display:inline-flex;align-items:center;gap:12px;color:var(--primary);text-decoration:none;font-weight:800}
+    .logo img{width:56px;height:56px;object-fit:contain;border-radius:16px}
+    .nav-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+    .nav-links a{color:var(--text);text-decoration:none;font-weight:600}
+    .nav-links a.btn-primary{padding:10px 18px;background:var(--primary);color:white;border-radius:999px}
+    .container{max-width:1180px;margin:32px auto;padding:0 24px;display:grid;gap:24px}
+    .dashboard-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;background:white;padding:24px;border-radius:28px;box-shadow:var(--shadow);border-left:8px solid var(--secondary)}
+    .dashboard-nav{display:flex;gap:12px;flex-wrap:wrap}
+    .dashboard-nav button{border:1px solid rgba(46,26,71,.16);background:white;color:var(--primary);padding:10px 16px;border-radius:999px;cursor:pointer;transition:.2s}
+    .dashboard-nav button:hover{background:rgba(46,26,71,.05);transform:translateY(-1px)}
+    .panel-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+    .panel{background:white;border-radius:24px;padding:22px;box-shadow:var(--shadow);border:1px solid rgba(46,26,71,.08)}
+    .panel h4{margin-top:0;color:var(--primary)}
+    .info-list{list-style:none;padding:0;margin:0;color:var(--muted)}
+    .info-list li{margin-bottom:12px;display:flex;gap:10px}
+    .info-list li::before{content:'•';color:var(--secondary);font-weight:800}
+    .table{width:100%;border-collapse:collapse}
+    .table th,.table td{padding:14px 12px;text-align:left;border-bottom:1px solid #ebedf2;font-size:.95rem}
+    .hidden{display:none}
+    .toast{position:fixed;right:20px;bottom:20px;background:var(--secondary);color:white;padding:14px 18px;border-radius:18px;opacity:0;transform:translateY(20px);transition:opacity .2s ease,transform .2s ease;z-index:50}
+    .toast.show{opacity:1;transform:translateY(0)}
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="paginaweb.html" class="logo"><img src="Captura.PNG" alt="SportClub logo" /> SportClub</a>
+      <div class="nav-links">
+        <a href="paginaweb.html">Inicio</a>
+        <a class="btn-primary" href="login.html">Cerrar sesión</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="dashboard-header">
+      <div>
+        <p style="margin:0;text-transform:uppercase;letter-spacing:.16em;color:var(--secondary);font-size:.9rem">Dashboard Coach</p>
+        <h2 id="welcome-coach">Bienvenido, Coach</h2>
+        <p style="margin:8px 0 0;color:var(--muted)">Gestiona a tus alumnos, clases y tu progreso de entrenamiento.</p>
+      </div>
+      <div class="dashboard-nav">
+        <button onclick="showSection('coach-home')">Inicio</button>
+        <button onclick="showSection('coach-students')">Alumnos</button>
+        <button onclick="showSection('coach-schedule')">Mi Horario</button>
+        <button onclick="showSection('coach-progress')">Progreso</button>
+      </div>
+    </div>
+
+    <div class="panel-grid">
+      <div class="panel" id="coach-home">
+        <h4>Resumen Coach</h4>
+        <p>Mira tu rendimiento y el estado de tus alumnos en un solo lugar.</p>
+        <div class="info-list">
+          <li>Alumnos activos: <strong>18</strong></li>
+          <li>Clases impartidas esta semana: <strong>5</strong></li>
+          <li>Asistencia promedio: <strong>82%</strong></li>
+        </div>
+      </div>
+      <div class="panel hidden" id="coach-students">
+        <h4>Alumnos</h4>
+        <table class="table">
+          <thead><tr><th>Nombre</th><th>Correo</th><th>Acción</th></tr></thead>
+          <tbody>
+            <tr><td>Ana Pérez</td><td>ana@mail.com</td><td><button class="btn-primary" onclick="showToast('Ver progreso de Ana')">Ver progreso</button></td></tr>
+            <tr><td>Carlos Ruiz</td><td>carlos@mail.com</td><td><button class="btn-primary" onclick="showToast('Ver progreso de Carlos')">Ver progreso</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="panel hidden" id="coach-schedule">
+        <h4>Mi Horario</h4>
+        <ul class="info-list">
+          <li>Martes – Spinning 18:00</li>
+          <li>Miércoles – Funcional 11:00</li>
+          <li>Jueves – CrossFit 17:00</li>
+        </ul>
+      </div>
+      <div class="panel hidden" id="coach-progress">
+        <h4>Progreso Privado</h4>
+        <p>Revisa métricas de tu rendimiento, satisfacción y efectividad con alumnos.</p>
+        <div class="info-list">
+          <li>Clases con mayor asistencia: <strong>Spinning</strong></li>
+          <li>Promedio de satisfacción: <strong>4.8/5</strong></li>
+          <li>Feedback reciente: <strong>Excelente</strong></li>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+    function showSection(sectionId) {
+      document.querySelectorAll('.panel').forEach(panel => panel.classList.toggle('hidden', panel.id !== sectionId));
+    }
+    function loadCoach() {
+      const data = localStorage.getItem('sportclub_logged');
+      if (!data) return;
+      const user = JSON.parse(data);
+      document.getElementById('welcome-coach').textContent = `Bienvenido, ${user.name}`;
+    }
+    loadCoach();
+  </script>
+</body>
+</html>

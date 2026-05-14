@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportClub | Redirigiendo...</title>
+  <script>
+    window.location.href = 'paginaweb.html';
+  </script>
+  <style>
+    :root {
+      --primary: #2e1a47;
+      --secondary: #a32f4b;
+      --success: #1f7a4d;
+      --warning: #f2b705;
+      --error: #d32f2f;
+      --light: #f7f7f9;
+      --dark: #131018;
+      --text: #1b1b2d;
+      --muted: #666;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(46, 26, 71, 0.18);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, rgba(46,26,71,0.75) 0%, rgba(46,26,71,0.55) 40%, rgba(246, 247, 249, 0.1) 100%), 
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%232e1a47" width="1200" height="600"/></svg>') center / cover no-repeat fixed;
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 60px;
+      color: white;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin: 0 0 12px;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin: 0;
+      opacity: 0.95;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+
+    .files-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .file-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: all 0.3s ease;
+      border-left: 6px solid var(--primary);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .file-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px rgba(46, 26, 71, 0.25);
+    }
+
+    .file-card.auth {
+      border-left-color: var(--secondary);
+    }
+
+    .file-card.main {
+      border-left-color: var(--success);
+    }
+
+    .file-card.admin {
+      border-left-color: var(--warning);
+    }
+
+    .file-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .file-name {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .file-description {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .file-tag {
+      display: inline-block;
+      background: rgba(46, 26, 71, 0.1);
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: fit-content;
+    }
+
+    .file-tag.success {
+      background: rgba(31, 122, 77, 0.1);
+      color: var(--success);
+    }
+
+    .file-tag.secondary {
+      background: rgba(163, 47, 75, 0.1);
+      color: var(--secondary);
+    }
+
+    .file-tag.warning {
+      background: rgba(242, 183, 5, 0.1);
+      color: var(--warning);
+    }
+
+    .section {
+      margin-bottom: 50px;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      color: white;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid rgba(255,255,255,0.2);
+    }
+
+    .info-box {
+      background: rgba(255,255,255,0.95);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .info-box h3 {
+      margin-top: 0;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+
+    .credentials-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+    }
+
+    .credentials-table th,
+    .credentials-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #e0e0e0;
+      font-size: 0.95rem;
+    }
+
+    .credentials-table th {
+      background: #f5f5f5;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .credentials-table tr:hover {
+      background: rgba(46, 26, 71, 0.03);
+    }
+
+    .copy-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--secondary);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .status.online {
+      background: rgba(31, 122, 77, 0.15);
+      color: var(--success);
+    }
+
+    .status.offline {
+      background: rgba(211, 47, 47, 0.15);
+      color: var(--error);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.online {
+      background: var(--success);
+      animation: pulse 2s infinite;
+    }
+
+    .dot.offline {
+      background: var(--error);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    footer {
+      text-align: center;
+      color: rgba(255,255,255,0.8);
+      margin-top: 60px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">⚽ SportClub</div>
+      <h1>Centro de Control</h1>
+      <p>Sistema de Gestión de Club Deportivo</p>
+    </header>
+
+    <!-- Estado de la API -->
+    <div class="section">
+      <div class="info-box">
+        <h3>📊 Estado del Sistema</h3>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; align-items: center;">
+          <div>
+            <strong>API Backend:</strong>
+            <div class="status online" style="margin-top: 8px;">
+              <div class="dot online"></div>
+              http://localhost:3000
+            </div>
+          </div>
+          <div>
+            <strong>Base de Datos:</strong>
+            <div class="status online" style="margin-top: 8px;">
+              <div class="dot online"></div>
+              SQLite (storage/database.sqlite)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Archivos Principales -->
+    <div class="section">
+      <h2 class="section-title">📁 Archivos del Proyecto</h2>
+      
+      <div class="files-grid">
+        <!-- Página Principal -->
+        <a href="paginaweb.html" class="file-card main">
+          <div class="file-icon">🏠</div>
+          <div class="file-name">paginaweb.html</div>
+          <div class="file-description">Página principal de SportClub con información del club.</div>
+          <div class="file-tag success">Principal</div>
+        </a>
+
+        <!-- Login -->
+        <a href="login.html" class="file-card auth">
+          <div class="file-icon">🔐</div>
+          <div class="file-name">login.html</div>
+          <div class="file-description">Iniciar sesión con email y contraseña en el sistema.</div>
+          <div class="file-tag secondary">Autenticación</div>
+        </a>
+
+        <!-- Registro -->
+        <a href="register.html" class="file-card auth">
+          <div class="file-icon">📝</div>
+          <div class="file-name">register.html</div>
+          <div class="file-description">Crear nueva cuenta de usuario, coach o administrador.</div>
+          <div class="file-tag secondary">Autenticación</div>
+        </a>
+
+        <!-- Usuario Dashboard -->
+        <a href="usuario.html" class="file-card success">
+          <div class="file-icon">👤</div>
+          <div class="file-name">usuario.html</div>
+          <div class="file-description">Dashboard personal del usuario con perfil y progreso.</div>
+          <div class="file-tag success">Protegido</div>
+        </a>
+
+        <!-- Coach Dashboard -->
+        <a href="coach.html" class="file-card warning">
+          <div class="file-icon">🏋️</div>
+          <div class="file-name">coach.html</div>
+          <div class="file-description">Panel del coach para gestionar alumnos y horarios.</div>
+          <div class="file-tag warning">Protegido</div>
+        </a>
+
+        <!-- Admin Dashboard -->
+        <a href="admin.html" class="file-card admin">
+          <div class="file-icon">⚙️</div>
+          <div class="file-name">admin.html</div>
+          <div class="file-description">Panel administrativo para gestionar usuarios y sistema.</div>
+          <div class="file-tag warning">Protegido</div>
+        </a>
+      </div>
+    </div>
+
+    <!-- Credenciales de Prueba -->
+    <div class="section">
+      <div class="info-box">
+        <h3>🔑 Credenciales de Prueba (@sport.cl)</h3>
+        <p style="color: var(--muted); margin-top: 0;">Usa cualquiera de estas cuentas para probar el sistema:</p>
+        
+        <table class="credentials-table">
+          <thead>
+            <tr>
+              <th>Email</th>
+              <th>Contraseña</th>
+              <th>Rol</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>user1@sport.cl</strong></td>
+              <td>12345678</td>
+              <td><span class="file-tag success">Usuario</span></td>
+              <td><button class="copy-btn" onclick="copyToClipboard('user1@sport.cl')">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><strong>user2@sport.cl</strong></td>
+              <td>12345678</td>
+              <td><span class="file-tag success">Usuario</span></td>
+              <td><button class="copy-btn" onclick="copyToClipboard('user2@sport.cl')">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><strong>coach1@sport.cl</strong></td>
+              <td>12345678</td>
+              <td><span class="file-tag warning">Coach</span></td>
+              <td><button class="copy-btn" onclick="copyToClipboard('coach1@sport.cl')">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><strong>coach2@sport.cl</strong></td>
+              <td>12345678</td>
+              <td><span class="file-tag warning">Coach</span></td>
+              <td><button class="copy-btn" onclick="copyToClipboard('coach2@sport.cl')">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><strong>admin1@sport.cl</strong></td>
+              <td>12345678</td>
+              <td><span class="file-tag" style="background: rgba(242, 183, 5, 0.1); color: var(--warning);">Admin</span></td>
+              <td><button class="copy-btn" onclick="copyToClipboard('admin1@sport.cl')">Copiar</button></td>
+            </tr>
+            <tr>
+              <td><strong>admin2@sport.cl</strong></td>
+              <td>12345678</td>
+              <td><span class="file-tag" style="background: rgba(242, 183, 5, 0.1); color: var(--warning);">Admin</span></td>
+              <td><button class="copy-btn" onclick="copyToClipboard('admin2@sport.cl')">Copiar</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Instrucciones -->
+    <div class="section">
+      <div class="info-box">
+        <h3>📋 Instrucciones de Uso</h3>
+        <ol style="line-height: 2; color: var(--muted);">
+          <li><strong>Inicia tu API:</strong> Asegúrate de que el servidor esté corriendo en http://localhost:3000</li>
+          <li><strong>Accede a la página principal:</strong> Haz clic en "paginaweb.html" arriba</li>
+          <li><strong>Inicia sesión:</strong> Usa el botón "Iniciar Sesión" y prueba con una de las credenciales anteriores</li>
+          <li><strong>Explora el sistema:</strong> Accede a tu dashboard según tu rol (Usuario, Coach o Admin)</li>
+          <li><strong>Crea nuevas cuentas:</strong> Usa el formulario de registro para crear tus propios usuarios</li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- API Documentation -->
+    <div class="section">
+      <div class="info-box">
+        <h3>🔌 Endpoints de la API</h3>
+        <p style="color: var(--muted); margin-top: 0;">Base URL: <strong>http://localhost:3000/api</strong></p>
+        
+        <table class="credentials-table">
+          <thead>
+            <tr>
+              <th>Método</th>
+              <th>Endpoint</th>
+              <th>Descripción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>POST</strong></td>
+              <td>/auth/login</td>
+              <td>Iniciar sesión (email, password)</td>
+            </tr>
+            <tr>
+              <td><strong>POST</strong></td>
+              <td>/auth/register</td>
+              <td>Registrar nuevo usuario</td>
+            </tr>
+            <tr>
+              <td><strong>GET</strong></td>
+              <td>/auth/me</td>
+              <td>Obtener datos del usuario autenticado</td>
+            </tr>
+            <tr>
+              <td><strong>GET</strong></td>
+              <td>/users</td>
+              <td>Listar todos los usuarios (solo admin)</td>
+            </tr>
+            <tr>
+              <td><strong>PUT</strong></td>
+              <td>/auth/me</td>
+              <td>Actualizar perfil del usuario</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer>
+      <p>🎯 SportClub © 2026 | Sistema de Gestión de Club Deportivo</p>
+      <p style="font-size: 0.9rem; opacity: 0.7;">Hecho con ❤️ para tu club</p>
+    </footer>
+  </div>
+
+  <script>
+    function copyToClipboard(text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = event.target;
+        const originalText = btn.textContent;
+        btn.textContent = '✓ Copiado';
+        setTimeout(() => {
+          btn.textContent = originalText;
+        }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>

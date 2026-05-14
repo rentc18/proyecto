@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportClub | Página Principal</title>
+  <style>
+    :root {
+      --primary: #2e1a47;
+      --secondary: #f2b705;
+      --light: #f7f7f9;
+      --dark: #131018;
+      --blue: #1d72b8;
+      --green: #1f7a4d;
+      --red: #a32f4b;
+      --text: #aca033;
+      --muted: #666;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(46, 26, 71, 0.18);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f5f8;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(46, 26, 71, 0.08);
+    }
+
+    .navbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+
+    .logo img {
+      width: 64px;
+      height: 64px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: transparent;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.18);
+    }
+
+    .logo span {
+      display: inline-flex;
+      width: 34px;
+      height: 34px;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--secondary);
+      color: var(--dark);
+      font-weight: 900;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-links a,
+    .btn {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover,
+    .btn:hover {
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      border: none;
+      background: var(--primary);
+      color: white;
+      padding: 12px 22px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 30px rgba(46, 26, 71, 0.18);
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      place-items: center;
+      padding: 120px 24px 80px;
+      background: linear-gradient(180deg, rgba(46,26,71,0.75) 0%, rgba(46,26,71,0.55) 40%, rgba(246, 247, 249, 0.1) 100%), url('capturafondo.png.png') center 20% / cover no-repeat;
+      color: white;
+      text-align: center;
+    }
+
+    .hero h1 {
+      margin: 24px auto 0;
+      max-width: 720px;
+      font-size: clamp(1.6rem, 2.2vw, 2.4rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.32);
+    }
+
+    .hero p {
+      margin: 14px auto 0;
+      max-width: 640px;
+      font-size: 1rem;
+      color: rgba(255,255,255,0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .hero-info {
+      margin: 28px auto 0;
+      max-width: 720px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 24px;
+      padding: 20px 24px;
+      text-align: left;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.18);
+    }
+
+    .hero-info h2 {
+      margin: 0 0 12px;
+      font-size: 1.15rem;
+      color: white;
+    }
+
+    .hero-info p,
+    .hero-info li {
+      color: rgba(255,255,255,0.92);
+      font-size: 0.97rem;
+      line-height: 1.6;
+    }
+
+    .hero-info ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .hero-info li {
+      margin-bottom: 10px;
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 64px 24px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      border: 1px solid rgba(46, 26, 71, 0.07);
+    }
+
+    .location-carousel {
+      position: relative;
+      display: grid;
+      place-items: center;
+      gap: 18px;
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(46,26,71,.08);
+    }
+
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      border-radius: 20px;
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      transition: opacity 0.4s ease;
+    }
+
+    .carousel-slide.active {
+      display: block;
+      opacity: 1;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: 20px;
+      filter: brightness(1.05) contrast(1.1);
+    }
+
+    .carousel-controls {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+    }
+
+    .carousel-button {
+      pointer-events: auto;
+      border: none;
+      background: rgba(255,255,255,0.9);
+      color: var(--primary);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-button:hover {
+      transform: scale(1.05);
+      background: white;
+    }
+
+    .carousel-indicators {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .carousel-indicator {
+      width: 12px;
+      height: 12px;
+      background: rgba(46,26,71,0.3);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .carousel-indicator.active {
+      background: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .section-title {
+      margin-bottom: 24px;
+      font-size: 2rem;
+      letter-spacing: -0.03em;
+    }
+
+    .highlight {
+      color: var(--secondary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .info-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .info-list li {
+      margin-bottom: 14px;
+      display: flex;
+      gap: 12px;
+    }
+
+    .info-list li::before {
+      content: '•';
+      color: var(--secondary);
+      font-weight: 800;
+    }
+
+    .dashboard {
+      display: none;
+      padding: 24px;
+    }
+
+    .dashboard.active {
+      display: block;
+    }
+
+    .dashboard-panel {
+      display: grid;
+      gap: 20px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-radius: var(--radius);
+      padding: 24px;
+      background: white;
+      box-shadow: var(--shadow);
+      border-left: 7px solid var(--primary);
+    }
+
+    .dashboard-header.user { border-color: var(--blue); }
+    .dashboard-header.coach { border-color: var(--green); }
+    .dashboard-header.admin { border-color: var(--red); }
+
+    .dashboard-nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .dashboard-nav button {
+      border: 1px solid rgba(46,26,71,.16);
+      background: white;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .dashboard-nav button:hover {
+      transform: translateY(-1px);
+      background: rgba(46,26,71,.06);
+    }
+
+    .panel-grid {
+      display: grid;
+      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      margin-top: 16px;
+    }
+
+    .panel {
+      background: white;
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(46,26,71,.08);
+    }
+
+    .panel h4 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .panel small {
+      color: var(--muted);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 14px 12px;
+      text-align: left;
+      border-bottom: 1px solid #ebedf2;
+      font-size: 0.95rem;
+    }
+
+    .login-panel {
+      max-width: 420px;
+      margin: 0 auto;
+      background: white;
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(46, 26, 71, 0.09);
+    }
+
+    .login-panel h3 {
+      margin-top: 0;
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #d7d7e0;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .small-note {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .dashboard-hero {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+
+    .dashboard-hero h2 {
+      margin: 0;
+    }
+
+    .dashboard-hero button {
+      background: var(--secondary);
+      color: var(--dark);
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      cursor: pointer;
+    }
+
+    .info-box {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .info-box div {
+      min-width: 120px;
+      background: #f8f8fb;
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .info-box strong {
+      display: block;
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 14px 18px;
+      border-radius: 18px;
+      box-shadow: 0 18px 40px rgba(46,26,71,.2);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      .dashboard-hero { grid-template-columns: 1fr; }
+      .navbar { flex-direction: column; align-items: stretch; }
+      .hero { padding-top: 80px; }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { justify-content: center; }
+      .hero h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="#" class="logo">
+        <img src="Captura.PNG" alt="SportClub logo" onerror="this.style.display='none'" />
+        SportClub
+      </a>
+      <div class="nav-links">
+        <a href="#about">Quiénes Somos</a>
+        <a href="#benefits">Locación</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <p style="text-transform: uppercase; letter-spacing: 0.2em; opacity: .83; margin-bottom: 18px;">SportClub</p>
+      <h1>Tu mejor versión comienza hoy con un club deportivo moderno y activo.</h1>
+      <p>Entrena, reserva clases y gestiona tu perfil con una experiencia clara, rápida y profesional. Encuentra tu plan ideal como usuario, coach o administrador.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="login.html">Iniciar Sesión</a>
+        <a class="btn" href="register.html">Registrarse</a>
+      </div>
+      <div class="hero-info">
+        <h2>¿Cómo comenzar?</h2>
+        <ul>
+          <li><strong>Iniciar sesión:</strong> haz clic en "Iniciar Sesión", ingresa tu correo y contraseña para acceder a tu panel.</li>
+          <li><strong>Registrarse:</strong> si no tienes cuenta, haz clic en "Registrarse" y completa tu nombre, correo, rol y contraseña.</li>
+          <li><strong>Roles disponibles:</strong> puedes entrar como Usuario, Coach o Administrador según tu cuenta.</li>
+          <li><strong>Consejo:</strong> usa el mismo correo y contraseña que hayas registrado para no perder el acceso.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-title">Club Deportivo <span class="highlight">SportClub</span></div>
+    <div class="grid-2">
+      <div>
+        <p>En SportClub creemos que el deporte no solo transforma el cuerpo, sino también la mente y el estilo de vida. Acompañamos a cada persona con programas personalizados, entrenadores especializados y una comunidad motivadora.</p>
+        <ul class="info-list">
+          <li>Registra tu usuario y accede a beneficios exclusivos.</li>
+          <li>Administra entrenamientos, alumnos y reservas con facilidad.</li>
+          <li>Diseño visual coherente, moderno y adaptado a móviles.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <a href="#register" style="text-decoration: none; display: block;">
+          <img src="capturaGYM..png" alt="Club Deportivo SportClub" style="width: 100%; height: auto; border-radius: 14px; object-fit: cover; cursor: pointer; filter: brightness(1.25) contrast(1.2); transition: filter 0.3s ease;" onmouseover="this.style.filter='brightness(1.4) contrast(1.3)'" onmouseout="this.style.filter='brightness(1.25) contrast(1.2)'" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="benefits">
+    <div class="section-title">Locación de SportClub</div>
+    <div class="location-carousel">
+      <div class="carousel-wrapper">
+        <div class="carousel-slide active">
+          <img src="GYMcaptura.png.png" alt="Vista del gimnasio SportClub" />
+        </div>
+        <div class="carousel-slide">
+          <img src="capturasmaquina.png.png" alt="Máquinas del gimnasio SportClub" />
+        </div>
+        <div class="carousel-slide">
+          <img src="Capturamorado.png.png" alt="Espacio deportivo SportClub" />
+        </div>
+        <div class="carousel-controls">
+          <button class="carousel-button" id="carousel-prev" aria-label="Anterior">‹</button>
+          <button class="carousel-button" id="carousel-next" aria-label="Siguiente">›</button>
+        </div>
+      </div>
+      <div class="carousel-indicators">
+        <button class="carousel-indicator active" data-slide="0"></button>
+        <button class="carousel-indicator" data-slide="1"></button>
+        <button class="carousel-indicator" data-slide="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cta-features">
+    <div class="section-title">Accede a tu espacio personalizado</div>
+    <div class="cards">
+      <div class="card">
+        <h3>Usuario</h3>
+        <p>Consulta tus horarios, progreso y entrenadores desde una página privada.</p>
+        <a class="btn btn-primary" href="login.html">Ingresar</a>
+      </div>
+      <div class="card">
+        <h3>Coach</h3>
+        <p>Administra alumnos, clases y accede a tu panel de progreso exclusivo.</p>
+        <a class="btn btn-primary" href="login.html">Ingresar</a>
+      </div>
+      <div class="card">
+        <h3>Administrador</h3>
+        <p>Controla el negocio, revisa estadísticas y administra usuarios.</p>
+        <a class="btn btn-primary" href="login.html">Ingresar</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="section" style="padding-top: 40px; padding-bottom: 40px; text-align: center; background: #fff; margin-top: 20px; border-top: 1px solid rgba(46,26,71,0.08);">
+    <p style="margin: 0; color: #575757;">SportClub - Tu gimnasio digital. Accede con tu cuenta o regístrate para empezar.</p>
+  </footer>
+
+  <script>
+    function initCarousel() {
+      const slides = Array.from(document.querySelectorAll('.carousel-slide'));
+      const indicators = Array.from(document.querySelectorAll('.carousel-indicator'));
+      let current = 0;
+
+      function updateSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+        indicators.forEach((dot, i) => {
+          dot.classList.toggle('active', i === index);
+        });
+        current = index;
+      }
+
+      function nextSlide() {
+        updateSlide((current + 1) % slides.length);
+      }
+
+      function prevSlide() {
+        updateSlide((current - 1 + slides.length) % slides.length);
+      }
+
+      document.getElementById('carousel-next').addEventListener('click', nextSlide);
+      document.getElementById('carousel-prev').addEventListener('click', prevSlide);
+      indicators.forEach(dot => {
+        dot.addEventListener('click', () => updateSlide(Number(dot.dataset.slide)));
+      });
+      setInterval(nextSlide, 6000);
+    }
+
+    initCarousel();
+  </script>
+</body>
+</html>

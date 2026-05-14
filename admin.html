@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportClub | Administrador</title>
+  <style>
+    :root {
+      --primary: #2e1a47;
+      --secondary: #a32f4b;
+      --success: #1f7a4d;
+      --error: #d32f2f;
+      --warning: #f57c00;
+      --info: #1976d2;
+      --light: #f7f7f9;
+      --dark: #131018;
+      --text: #1b1b2d;
+      --muted: #666;
+      --radius: 20px;
+      --shadow: 0 20px 50px rgba(46, 26, 71, 0.18);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid rgba(46, 26, 71, 0.08);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .navbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 1.15rem;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      border-radius: 14px;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .nav-actions a,
+    .nav-actions button {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-actions button:hover {
+      background: rgba(46, 26, 71, 0.1);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .section-header h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .section-header p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .table-card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .table-header {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-bottom: 1px solid rgba(46, 26, 71, 0.08);
+    }
+
+    .table-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      color: var(--primary);
+    }
+
+    .btn {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 16px rgba(46, 26, 71, 0.3);
+    }
+
+    .btn-edit {
+      background: var(--info);
+      color: white;
+    }
+
+    .btn-edit:hover {
+      background: #1565c0;
+    }
+
+    .btn-danger {
+      background: var(--error);
+      color: white;
+    }
+
+    .btn-danger:hover {
+      background: #c62828;
+    }
+
+    .btn-secondary {
+      background: var(--light);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(46, 26, 71, 0.05);
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow-x: auto;
+    }
+
+    .table th {
+      background: var(--light);
+      padding: 16px;
+      text-align: left;
+      font-weight: 600;
+      color: var(--primary);
+      border-bottom: 2px solid rgba(46, 26, 71, 0.12);
+      font-size: 0.9rem;
+    }
+
+    .table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(46, 26, 71, 0.08);
+    }
+
+    .table tr:hover {
+      background: rgba(46, 26, 71, 0.02);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-success {
+      background: rgba(31, 122, 77, 0.15);
+      color: var(--success);
+    }
+
+    .badge-info {
+      background: rgba(25, 118, 210, 0.15);
+      color: var(--info);
+    }
+
+    .badge-danger {
+      background: rgba(211, 47, 47, 0.15);
+      color: var(--error);
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 100;
+      place-items: center;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-content {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      margin-bottom: 24px;
+    }
+
+    .modal-header h2 {
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 26, 71, 0.08);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 24px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      color: var(--muted);
+    }
+
+    .empty-state p {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .alert.show {
+      display: block;
+    }
+
+    .alert-success {
+      background: rgba(31, 122, 77, 0.1);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .alert-error {
+      background: rgba(211, 47, 47, 0.1);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="navbar">
+      <a href="paginaweb.html" class="logo">
+        <img src="Captura.PNG" alt="SportClub logo" onerror="this.style.display='none'" />
+        SportClub
+      </a>
+      <div class="nav-actions">
+        <span id="adminName" style="font-weight: 600;"></span>
+        <button onclick="logout()">Cerrar sesión</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="section-header">
+      <h1>Gestión de Usuarios</h1>
+      <p>Administra los usuarios del sistema</p>
+    </div>
+
+    <div class="alert alert-success" id="successAlert"></div>
+    <div class="alert alert-error" id="errorAlert"></div>
+
+    <div class="table-card">
+      <div class="table-header">
+        <h2>Lista de Usuarios</h2>
+        <button class="btn btn-primary" onclick="openNewUserModal()">+ Nuevo Usuario</button>
+      </div>
+      <table class="table" id="usersTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nombre Completo</th>
+            <th>Email</th>
+            <th>Rol</th>
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="usersTableBody"></tbody>
+      </table>
+      <div class="empty-state" id="emptyState" style="display: none;">
+        <p>No hay usuarios registrados aún.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Nuevo/Editar Usuario -->
+  <div class="modal" id="userModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nuevo Usuario</h2>
+      </div>
+      <form id="userForm" onsubmit="saveUser(event)">
+        <div class="form-group">
+          <label for="userName">Nombre Completo</label>
+          <input type="text" id="userName" required />
+        </div>
+        <div class="form-group">
+          <label for="userEmail">Email</label>
+          <input type="email" id="userEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="userRole">Rol</label>
+          <select id="userRole" required>
+            <option value="">Selecciona un rol</option>
+            <option value="usuario">Usuario</option>
+            <option value="coach">Coach</option>
+            <option value="admin">Administrador</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="userPassword">Contraseña</label>
+          <input type="password" id="userPassword" />
+          <small style="color: var(--muted);">Dejar vacío para no cambiar</small>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" onclick="closeUserModal()">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:3000";
+    let editingUserId = null;
+    let users = [];
+
+    // Obtener token
+    function getToken() {
+      return localStorage.getItem("token");
+    }
+
+    // Mostrar alerta
+    function showAlert(message, type = "success") {
+      const alert = document.getElementById(`${type}Alert`);
+      alert.textContent = message;
+      alert.classList.add("show");
+      setTimeout(() => alert.classList.remove("show"), 3000);
+    }
+
+    // Cargar usuarios
+    async function loadUsers() {
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/users`, {
+          headers: {
+            Authorization: `Bearer ${getToken()}`,
+          },
+        });
+
+        if (!response.ok) throw new Error("Error al cargar usuarios");
+
+        users = await response.json();
+        renderUsers();
+      } catch (error) {
+        console.error("Error:", error);
+        showAlert("Error al cargar usuarios", "error");
+      }
+    }
+
+    // Renderizar tabla
+    function renderUsers() {
+      const tbody = document.getElementById("usersTableBody");
+      const emptyState = document.getElementById("emptyState");
+
+      if (users.length === 0) {
+        tbody.innerHTML = "";
+        emptyState.style.display = "block";
+        return;
+      }
+
+      emptyState.style.display = "none";
+      tbody.innerHTML = users
+        .map((user) => {
+          const roleColors = {
+            admin: "badge-danger",
+            coach: "badge-info",
+            usuario: "badge-success",
+          };
+          const roleLabels = {
+            admin: "admin",
+            coach: "coach",
+            usuario: "user",
+          };
+          const date = new Date(user.created_at).toLocaleDateString("es-ES");
+
+          return `
+            <tr>
+              <td>${user.id}</td>
+              <td>${user.full_name}</td>
+              <td>${user.email}</td>
+              <td><span class="badge ${roleColors[user.role]}">${roleLabels[user.role]}</span></td>
+              <td>${date}</td>
+              <td>
+                <div class="actions">
+                  <button class="btn btn-edit" onclick="editUser(${user.id})">✏️ Editar</button>
+                  <button class="btn btn-danger" onclick="deleteUser(${user.id})">🗑️ Eliminar</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    // Abrir modal nuevo usuario
+    function openNewUserModal() {
+      editingUserId = null;
+      document.getElementById("modalTitle").textContent = "Nuevo Usuario";
+      document.getElementById("userForm").reset();
+      document.getElementById("userPassword").required = true;
+      document.getElementById("userModal").classList.add("show");
+    }
+
+    // Abrir modal editar usuario
+    function editUser(id) {
+      const user = users.find((u) => u.id === id);
+      if (!user) return;
+
+      editingUserId = id;
+      document.getElementById("modalTitle").textContent = "Editar Usuario";
+      document.getElementById("userName").value = user.full_name;
+      document.getElementById("userEmail").value = user.email;
+      document.getElementById("userRole").value = user.role;
+      document.getElementById("userPassword").value = "";
+      document.getElementById("userPassword").required = false;
+      document.getElementById("userModal").classList.add("show");
+    }
+
+    // Cerrar modal
+    function closeUserModal() {
+      document.getElementById("userModal").classList.remove("show");
+      editingUserId = null;
+    }
+
+    // Guardar usuario
+    async function saveUser(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("userName").value.trim();
+      const email = document.getElementById("userEmail").value.trim().toLowerCase();
+      const role = document.getElementById("userRole").value;
+      const password = document.getElementById("userPassword").value;
+
+      if (!name || !email || !role) {
+        showAlert("Completa todos los campos requeridos", "error");
+        return;
+      }
+
+      try {
+        if (editingUserId) {
+          // Actualizar usuario
+          const payload = { full_name: name, email, role };
+          if (password) payload.password = password;
+
+          const response = await fetch(
+            `${API_BASE_URL}/api/users/${editingUserId}`,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${getToken()}`,
+              },
+              body: JSON.stringify(payload),
+            }
+          );
+
+          if (!response.ok) throw new Error("Error al actualizar usuario");
+          showAlert("Usuario actualizado correctamente", "success");
+        } else {
+          // Crear nuevo usuario
+          if (!password || password.length < 8) {
+            showAlert("Contraseña mínima 8 caracteres", "error");
+            return;
+          }
+
+          const response = await fetch(`${API_BASE_URL}/api/auth/register`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ full_name: name, email, role, password }),
+          });
+
+          if (!response.ok) throw new Error("Error al crear usuario");
+          showAlert("Usuario creado correctamente", "success");
+        }
+
+        closeUserModal();
+        loadUsers();
+      } catch (error) {
+        console.error("Error:", error);
+        showAlert(error.message || "Error al guardar usuario", "error");
+      }
+    }
+
+    // Eliminar usuario
+    async function deleteUser(id) {
+      if (!confirm("¿Estás seguro de que deseas eliminar este usuario?")) return;
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/api/users/${id}`, {
+          method: "DELETE",
+          headers: {
+            Authorization: `Bearer ${getToken()}`,
+          },
+        });
+
+        if (!response.ok) throw new Error("Error al eliminar usuario");
+
+        showAlert("Usuario eliminado correctamente", "success");
+        loadUsers();
+      } catch (error) {
+        console.error("Error:", error);
+        showAlert("Error al eliminar usuario", "error");
+      }
+    }
+
+    // Cerrar sesión
+    function logout() {
+      localStorage.removeItem("token");
+      localStorage.removeItem("sportclub_logged");
+      localStorage.removeItem("user_role");
+      window.location.href = "login.html";
+    }
+
+    // Cargar datos del admin
+    function loadAdminData() {
+      const user = JSON.parse(
+        localStorage.getItem("sportclub_logged") || "{}"
+      );
+      if (user.full_name) {
+        document.getElementById("adminName").textContent = user.full_name;
+      }
+    }
+
+    // Inicializar
+    document.addEventListener("DOMContentLoaded", () => {
+      loadAdminData();
+      loadUsers();
+    });
+
+    // Cerrar modal con ESC
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeUserModal();
+    });
+  </script>
+</body>
+</html>
